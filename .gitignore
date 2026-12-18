@@ -1,0 +1,15 @@
+.dev.vars
+tools/_tmp/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Sekat fail sumber buku mentah daripada dimuat naik ke web awam
+*.pdf
+*.doc
+*.docx
+
+# Benarkan dokumen rasmi Gagasan Ummah Fadhilah, Kuasa Nasional & PBI untuk pautan webPWA
+!Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('usul20_theme');
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (saved === 'light') {
+          if (meta) meta.content = 'light';
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (saved === 'sepia') {
+          if (meta) meta.content = 'light';
+          document.documentElement.setAttribute('data-theme', 'sepia');
+        } else {
+          if (meta) meta.content = 'dark light';
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="theme-color" content="#0B0714" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#033D30" media="(prefers-color-scheme: light)">
+  <meta name="description" content="Aplikasi Web PWA Dwibahasa (Arab Berbaris Penuh &amp; Bahasa Melayu Akademik JAKIM–DBP): Syarah al-Uṣūl al-‘Isyrīn (20 Prinsip Kefahaman Islam) oleh Imām Ḥasan al-Bannā bersama syarahan Dr. ‘Abd al-Karīm Zaydān dan Fahmu al-Islām fī Ẓilāl al-Uṣūl al-‘Isyrīn oleh Ustādh Jum‘ah Amīn.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Syarah Usul 20 Dwibahasa | Dr. Zaydān &amp; Ustādh Jum‘ah Amīn</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Syarah al-Uṣūl al-‘Isyrīn (Usul 20) | Dr. ‘Abd al-Karīm Zaydān &amp; Ustādh Jum‘ah Amīn">
+  <meta property="og:description" content="Aplikasi Web PWA Dwibahasa: Matan 20 Prinsip Kefahaman Islam Imām Ḥasan al-Bannā bersama syarahan Dr. ‘Abd al-Karīm Zaydān dan Fahmu al-Islām karya Ustādh Jum‘ah Amīn.">
+  <meta property="og:image" content="./icons/icon-512.png">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Syarah Usul 20 Dwibahasa | Ḥasan al-Bannā &amp; Dr. ‘Abd al-Karīm Zaydān">
+  <meta name="twitter:description" content="Aplikasi Web PWA Dwibahasa: Syarah al-Uṣūl al-‘Isyrīn.">
+  <meta name="twitter:image" content="./icons/icon-512.png">
+
+  <link rel="icon" type="image/png" href="./icons/favicon.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css?v=b1b2_sum_toggle">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top-header" id="topHeader">
+    <div class="header-main-row">
+      <div class="topbar-start">
+        <button class="btn-icon mobile-menu-btn" id="mobileMenuToggle" type="button" title="Buka Menu Kandungan" aria-label="Buka Menu Kandungan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+        <div class="brand-wrapper" id="brandHomeBtn" role="button" tabindex="0" title="Kembali ke Halaman Utama Buku">
+          <img src="./icons/icon-192.png" alt="Logo Syarah Usul 20" class="brand-logo-img" width="38" height="38">
+          <div class="brand-title">
+            <span class="brand-name">Syarah Usul 20</span>
+            <span class="sub">شَرْحُ الْأُصُولِ الْعِشْرِينَ • ḤASAN AL-BANNĀ &amp; DR. ‘ABD AL-KARĪM ZAYDĀN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="risalah-switcher-bar" role="tablist" aria-label="Pilih Buku Syarah Usul 20">
+        <button class="risalah-tab" id="tabBookUsul20" data-book="usul20" type="button" role="tab" aria-selected="true">
+          <span class="risalah-badge">B1</span>
+          <span class="risalah-label"><span class="hide-lg">Syarah Usul 20 · </span>Dr. ‘Abd al-Karīm Zaydān</span>
+        </button>
+        <button class="risalah-tab" id="tabBookFahm" data-book="fahmul_islam" type="button" role="tab" aria-selected="false">
+          <span class="risalah-badge">B2</span>
+          <span class="risalah-label"><span class="hide-lg">Fahm al-Islām · </span>Syeikh Jum‘ah Amīn</span>
+        </button>
+      </div>
+
+      <div class="header-controls">
+        <button class="btn-pill-gold" id="btnHeaderSpotlight" type="button" title="Ringkasan 20 Usul Kefahaman Islam">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span class="hide-sm">20 Usul Teras</span>
+        </button>
+        <button class="btn-pill-gold btn-peradaban-pill" id="openPeradabanBtn" type="button" title="Sumbangan Buku kepada Ummah Fadhilah, Kuasa Nasional &amp; Peradaban Baru Islam" aria-label="Sumbangan kepada UM, KN dan PBI">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span class="hide-md">UM · KN · PBI</span>
+        </button>
+        <button class="btn-icon btn-translit-pill" id="openTranslitBtn" type="button" title="Panduan Transliterasi Arab–Rumi JAKIM–DBP" aria-label="Panduan Transliterasi">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span class="hide-md">Transliterasi</span>
+        </button>
+        <button class="btn-icon" id="btnHeaderSearch" type="button" title="Carian Dwibahasa (Ctrl+K)" aria-label="Carian Dwibahasa">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="btn-icon hide-sm" id="btnFontDec" type="button" title="Kecilkan Saiz Tulisan">A-</button>
+        <button class="btn-icon hide-sm" id="btnFontInc" type="button" title="Besarkan Saiz Tulisan">A+</button>
+        <button class="btn-icon hide-md" id="btnSepiaTheme" type="button" title="Mod Sepia (Kertas Manuskrip Klasik)" aria-label="Mod Sepia">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg>
+        </button>
+        <button class="btn-icon" id="themeToggle" type="button" title="Tukar Tema Terang/Gelap" aria-label="Tukar Tema Terang/Gelap">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="header-mode-tabs" id="modeTabsBar" aria-label="Mod Paparan Utama">
+      <button class="mode-tab active" data-mode="layer1" type="button">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Versi Penuh</span>
+      </button>
+      <button class="mode-tab" data-mode="layer2" type="button">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+        <span>Ringkasan &amp; Modul</span>
+      </button>
+      <button class="mode-tab" data-mode="layer3" type="button">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span>Mutiara Hikmah</span>
+      </button>
+      <button class="mode-tab" data-mode="infographics" type="button">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Peta &amp; Infografik</span>
+      </button>
+      <button class="mode-tab" data-mode="glossary" type="button" id="modeTabGlossary">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Glosari (20)</span>
+      </button>
+      <button class="mode-tab" data-mode="archive" type="button">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+        <span>Arkib &amp; Dalil</span>
+      </button>
+      <button class="mode-tab" data-mode="quiz" type="button" id="modeTabQuiz">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Kuiz (20)</span>
+      </button>
+      <button class="mode-tab" data-mode="ask" type="button" id="modeTabAsk">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span>Tanya Buku (AI)</span>
+      </button>
+    </nav>
+    <div class="reading-progress-track" aria-hidden="true">
+      <div class="reading-progress-fill" id="readingProgressFill"></div>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <aside class="app-sidebar" id="appSidebar" aria-label="Senarai Bab dan Subtopik">
+      <div class="sidebar-top-tools">
+        <search class="sidebar-search-box">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Tapis usul atau subtopik..." autocomplete="off">
+          <button class="btn-clear-search" id="btnClearSearch" type="button" title="Padam carian" style="display:none;">✕</button>
+        </search>
+        <div id="lastReadBox" class="last-read-box" style="display:none;"></div>
+        <div class="sidebar-quick-actions">
+          <button class="quick-chip" id="btnQuickUsrah" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Teks Usrah</span>
+          </button>
+          <button class="quick-chip quick-chip-gold" id="btnQuickCover" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Info Buku</span>
+          </button>
+        </div>
+        <div class="sidebar-credit-pill">
+          Suntingan &amp; susunan web-PWA oleh <strong>@Nagieb.SY</strong>
+        </div>
+      </div>
+
+      <div class="toc-scroll" id="tocContainer"></div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main-content" id="mainContent">
+      <div class="reader-shell" id="readerShell">
+        <div class="loading-box">Memuatkan naskhah dwibahasa Syarah Usul 20...</div>
+      </div>
+
+      <footer class="pwa-credit-footer">
+        <p class="pwa-credit-line">Suntingan dan susunan web-PWA oleh <strong>@Nagieb.SY</strong> · Piawaian JAKIM–DBP</p>
+        <div class="pwa-infaq-wrap">
+          <div class="pwa-infaq-card">
+            <div class="pwa-infaq-qr-frame">
+              <img src="./images/qr-infaq-duitnow.jpg" alt="Kod QR DuitNow — Infaq &amp; Menyumbang Untuk Pembangunan Web" width="128" height="136" class="pwa-infaq-qr-img" loading="lazy">
+            </div>
+            <div class="pwa-infaq-copy">
+              <p class="pwa-infaq-cta">“Infaq &amp; Menyumbang Untuk Pembangunan Web”</p>
+              <p class="pwa-infaq-thanks">JazakumulLahu khairan.</p>
+              <span class="pwa-infaq-pill">Malaysia National QR · DuitNow</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal UM · KN · PBI -->
+  <dialog class="modal-dialog modal-card-lg" id="modalPeradaban" closedby="any" aria-labelledby="peradabanModalTitle">
+    <div class="modal-header">
+      <h1 id="peradabanModalTitle">Sumbangan Utama kepada UM, KN &amp; PBI</h1>
+      <button class="modal-close" id="closePeradabanModal" type="button" aria-label="Tutup Wawasan UM, KN dan PBI">✕</button>
+    </div>
+    <div class="modal-body" id="peradabanModalBody"></div>
+  </dialog>
+
+  <!-- Modal Transliterasi JAKIM-DBP -->
+  <dialog class="modal-dialog modal-card-lg" id="modalTranslit" closedby="any" aria-labelledby="translitTitle">
+    <div class="modal-header">
+      <h1 id="translitTitle">Pedoman Transliterasi Arab–Rumi (JAKIM–DBP)</h1>
+      <button class="modal-close" id="closeTranslitBtn" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">Transliterasi istilah Arab dalam aplikasi ini mematuhi piawaian akademik Jabatan Kemajuan Islam Malaysia (JAKIM) dan Dewan Bahasa dan Pustaka (DBP).</p>
+      <div class="translit-grid">
+        <div class="translit-box">
+          <h3>Huruf Konsonan Khusus</h3>
+          <table class="mini-table">
+            <thead><tr><th scope="col">Arab</th><th scope="col">Rumi</th><th scope="col">Contoh</th></tr></thead>
+            <tbody>
+              <tr><td>ث</td><td>th</td><td><em>al-thawābit, thabat</em></td></tr>
+              <tr><td>ح</td><td>ḥ</td><td><em>al-ḥikmah, al-ḥalāl</em></td></tr>
+              <tr><td>خ</td><td>kh</td><td><em>al-khilāf, al-khuluq</em></td></tr>
+              <tr><td>ذ</td><td>dh</td><td><em>al-dharī‘ah, al-dhikr</em></td></tr>
+              <tr><td>ش</td><td>sy</td><td><em>al-syumūl, al-syarī‘ah</em></td></tr>
+              <tr><td>ص</td><td>ṣ</td><td><em>al-ṣādiqah, al-ṣāliḥūn</em></td></tr>
+              <tr><td>ض</td><td>ḍ</td><td><em>al-ḍarar, al-qaḍā’</em></td></tr>
+              <tr><td>ط</td><td>ṭ</td><td><em>al-ṭā‘ah, al-fiṭrah</em></td></tr>
+              <tr><td>ظ</td><td>ẓ</td><td><em>maẓāhir, al-ẓannī</em></td></tr>
+              <tr><td>ع</td><td>‘</td><td><em>al-‘aqīdah, al-‘ibādah</em></td></tr>
+              <tr><td>غ</td><td>gh</td><td><em>al-ghuluw, al-ghayb</em></td></tr>
+              <tr><td>ق</td><td>q</td><td><em>al-qaṭ‘ī, al-quwwah</em></td></tr>
+              <tr><td>ء</td><td>’</td><td><em>al-ta’wīl, al-ra’y</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="translit-box">
+          <h3>Vokal Panjang &amp; Kata Sandang</h3>
+          <ul class="bullet-list">
+            <li><strong>ā (ا)</strong>: vokal panjang fathah — <em>al-īmān, al-maṣāliḥ</em></li>
+            <li><strong>ī (ي)</strong>: vokal panjang kasrah — <em>al-taḥqīq, al-takfīr</em></li>
+            <li><strong>ū (و)</strong>: vokal panjang dammah — <em>al-uṣūl, al-‘isyrūn</em></li>
+            <li><strong>Kata sandang <em>al-</em></strong>: dikekalkan sebagai <em>al-</em> bagi huruf qamariyyah dan syamsiyyah (contoh: <em>al-Sunnah, al-ṣāliḥūn</em>).</li>
+            <li><strong>Tā’ marbūṭah (ة)</strong>: ditulis <em>-ah</em> pada wakaf (<em>al-ummah</em>) dan <em>-at</em> apabila berangkai dalam iḍāfah (<em>firāsat al-mu’min</em>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Spotlight 20 Usul -->
+  <dialog class="modal-dialog modal-card-lg" id="modalSpotlight" closedby="any" aria-labelledby="spotlightTitle">
+    <div class="modal-header">
+      <h1 id="spotlightTitle">20 Usul Kefahaman Islam (al-Uṣūl al-‘Isyrīn)</h1>
+      <button class="modal-close" id="closeSpotlightBtn" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body" id="spotlightBody"></div>
+  </dialog>
+
+  <!-- Modal Carian Dwibahasa -->
+  <dialog class="modal-dialog modal-card-lg" id="modalSearch" closedby="any" aria-labelledby="searchModalTitle">
+    <div class="modal-header">
+      <h1 id="searchModalTitle">Carian Dwibahasa (Bahasa Melayu &amp; Arab)</h1>
+      <button class="modal-close" id="closeSearchBtn" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <search class="global-search-bar">
+        <input type="text" id="globalSearchInput" autofocus placeholder="Taip kata kunci BM, istilah transliterasi, atau perkataan Arab (contoh: شمول, takfir, tawasul, akidah)..." autocomplete="off">
+      </search>
+      <div class="search-meta" id="globalSearchMeta">Taip sekurang-kurangnya 2 aksara untuk mencari merentasi keseluruhan Syarah Usul 20 (teks BM &amp; Arab).</div>
+      <div class="search-results-list" id="globalSearchResults"></div>
+    </div>
+  </dialog>
+
+  <!-- Modal Salin Teks Usrah / WhatsApp -->
+  <dialog class="modal-dialog" id="modalUsrahCopy" closedby="any" aria-labelledby="usrahTitle">
+    <div class="modal-header">
+      <h1 id="usrahTitle">Salin Teks Perkongsian Usrah &amp; WhatsApp</h1>
+      <button class="modal-close" id="closeUsrahBtn" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">Ringkasan subtopik semasa sedia untuk disalin dan dikongsi bersama ahli usrah atau pelajar:</p>
+      <textarea id="usrahTextArea" class="usrah-textarea" rows="10" readonly></textarea>
+      <div class="usrah-actions">
+        <button class="btn-primary-emerald" id="btnCopyUsrahConfirm" type="button">Salin Sekarang</button>
+        <span id="usrahCopyStatus" class="copy-status"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Pengesahan Skema Jawapan Kuiz -->
+  <dialog class="modal-dialog" id="modalQuizLock" closedby="any" aria-labelledby="quizLockTitle">
+    <div class="modal-header">
+      <h1 id="quizLockTitle">Buka Skema Jawapan Rasmi?</h1>
+      <button class="modal-close" id="closeQuizLockBtn" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">Anda digalakkan menjawab semua soalan dalam bahagian ini terlebih dahulu untuk menguji penguasaan 20 Usul Kefahaman Islam. Teruskan membuka skema jawapan dan huraian?</p>
+      <div class="usrah-actions">
+        <button class="btn-primary-emerald" id="btnConfirmUnlockSchema" type="button">Ya, Buka Skema</button>
+        <button class="btn-outline" id="btnCancelUnlockSchema" type="button" autofocus>Kembali Menjawab</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Data & App Scripts -->
+  <script src="./data/usul20_data.js?v=b1_sum2"></script>
+  <script src="./data/usul20_extras.js?v=u20_fasa2_ui"></script>
+  <script src="./data/usul20_quiz.js"></script>
+  <script src="./data/fahm_data.js?v=u20_fasa2_sum4"></script>
+  <script src="./data/fahm_extras.js?v=u20_fasa2_toc66"></script>
+  <script src="./data/fahm_quiz.js?v=u20_fasa2_toc66"></script>
+  <script src="./js/app.js?v=b1b2_sum_toggle"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Akal, Ilmu, Wahyu dan Kawalan Takfir Usul 16 hingga 20">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#021912"/>
+      <stop offset="55%" stop-color="#052E22"/>
+      <stop offset="100%" stop-color="#0A1F1A"/>
+    </linearGradient>
+    <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="rgba(245,196,81,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" rx="20" fill="url(#bg4)"/>
+  <rect width="960" height="600" rx="20" fill="url(#grid4)"/>
+  <rect x="14" y="14" width="932" height="572" rx="16" fill="none" stroke="rgba(245,196,81,0.32)" stroke-width="1.5"/>
+  <rect x="34" y="26" width="230" height="26" rx="13" fill="rgba(245,196,81,0.14)" stroke="rgba(245,196,81,0.45)"/>
+  <text x="149" y="43" text-anchor="middle" fill="#FEF08A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1">USUL 16 – USUL 20</text>
+  <text x="480" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="800">Hakikat Istilah, Amal Hati, Akal Saintifik &amp; Batas Takfīr</text>
+  <text x="480" y="108" text-anchor="middle" fill="#F5C451" font-family="Amiri, serif" font-size="20" font-weight="700">الْعَقْلُ وَالْعِلْمُ وَالْوَحْيُ وَضَوَابِطُ التَّكْفِيرِ</text>
+
+  <!-- 5 Tiles -->
+  <rect x="36" y="142" width="434" height="126" rx="14" fill="#062D21" stroke="rgba(62,207,155,0.45)"/>
+  <text x="58" y="174" fill="#F5C451" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800">Usul 16: Hakikat Maksud Mengatasi Nama</text>
+  <text x="58" y="200" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Adat silap tidak mengubah hakikat lafaz syarak</text>
+  <text x="58" y="224" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Waspada penipuan istilah (cth: menukar nama arak/riba)</text>
+  <text x="58" y="248" fill="#A7F3D0" font-family="Plus Jakarta Sans, sans-serif" font-size="12">• Ukuran ialah hakikat benda, bukan nama luaran</text>
+
+  <rect x="490" y="142" width="434" height="126" rx="14" fill="#062D21" stroke="rgba(62,207,155,0.45)"/>
+  <text x="512" y="174" fill="#F5C451" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800">Usul 17: Akidah, Amal Hati &amp; Anggota</text>
+  <text x="512" y="200" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Akidah ialah asas yang menggerakkan amalan soleh</text>
+  <text x="512" y="224" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Amalan hati (ikhlas, tawakal) lebih utama dari anggota</text>
+  <text x="512" y="248" fill="#A7F3D0" font-family="Plus Jakarta Sans, sans-serif" font-size="12">• Kesempurnaan kedua-duanya tetap dituntut syarak</text>
+
+  <rect x="36" y="286" width="434" height="132" rx="14" fill="#064E3B" stroke="#F5C451" stroke-width="1.5"/>
+  <text x="58" y="318" fill="#FEF08A" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800">Usul 18: Kemerdekaan Akal &amp; Ilmu</text>
+  <text x="58" y="344" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Islam membebaskan akal daripada khurafat &amp; taqlid buta</text>
+  <text x="58" y="368" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Menggesa kajian alam (fizik, perubatan, teknologi)</text>
+  <text x="58" y="392" fill="#F5C451" font-family="Plus Jakarta Sans, sans-serif" font-size="12">• «Hikmah ialah barang hilang milik orang mukmin»</text>
+
+  <rect x="490" y="286" width="434" height="132" rx="14" fill="#064E3B" stroke="#F5C451" stroke-width="1.5"/>
+  <text x="512" y="318" fill="#FEF08A" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800">Usul 19: Harmoni Wahyu &amp; Akal</text>
+  <text x="512" y="344" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Fakta sains sahih tidak bercanggah dengan nas qaṭ‘ī</text>
+  <text x="512" y="368" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Yang zannī ditakwil agar selaras dengan yang qaṭ‘ī</text>
+  <text x="512" y="392" fill="#F5C451" font-family="Plus Jakarta Sans, sans-serif" font-size="12">• Jika kedua-duanya zannī, pandangan syarak diutamakan</text>
+
+  <!-- Bottom Banner: Usul 20 -->
+  <rect x="36" y="436" width="888" height="128" rx="16" fill="#3B0D1B" stroke="#FB7185" stroke-width="1.8"/>
+  <text x="480" y="468" text-anchor="middle" fill="#FECDD3" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="800">USUL 20: KAWALAN KETAT HUKUM TAKFĪR (MENGKAFIRKAN MUSLIM)</text>
+  <text x="480" y="494" text-anchor="middle" fill="#FDA4AF" font-family="Amiri, serif" font-size="16">لَا نُكَفِّرُ مُسْلِمًا أَقَرَّ بِالشَّهَادَتَيْنِ وَعَمِلَ بِمُقْتَضَاهُمَا بِرَأْيٍ أَوْ بِمَعْصِيَةٍ</text>
+  <text x="480" y="524" text-anchor="middle" fill="#FFE4E6" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">Muslim yang berikrar dua kalimah syahadah dan menunaikan fardu tidak dikafirkan kerana maksiat atau pendapat,</text>
+  <text x="480" y="544" text-anchor="middle" fill="#FFE4E6" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">kecuali jika mengingkari ma‘lūm min al-dīn bi al-ḍarūrah, mendustakan al-Quran, atau melakukan kekufuran nyata.</text>
+</svg>

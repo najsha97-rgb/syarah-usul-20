@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kesyumulan Islam dalam Usul Pertama">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#021912"/>
+      <stop offset="55%" stop-color="#052E22"/>
+      <stop offset="100%" stop-color="#0A1F1A"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#F5C451"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="rgba(245,196,81,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" rx="20" fill="url(#bg1)"/>
+  <rect width="960" height="600" rx="20" fill="url(#grid1)"/>
+  <rect x="14" y="14" width="932" height="572" rx="16" fill="none" stroke="rgba(245,196,81,0.32)" stroke-width="1.5"/>
+  <rect x="34" y="26" width="210" height="26" rx="13" fill="rgba(245,196,81,0.14)" stroke="rgba(245,196,81,0.45)"/>
+  <text x="139" y="43" text-anchor="middle" fill="#FEF08A" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="1">USUL 1 · AL-SYUMŪL</text>
+  <text x="480" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="23" font-weight="800">Kesyumulan Islam dalam Segala Lapangan Kehidupan</text>
+  <text x="480" y="108" text-anchor="middle" fill="#F5C451" font-family="Amiri, Traditional Arabic, serif" font-size="20" font-weight="700">الْإِسْلَامُ نِظَامٌ شَامِلٌ يَتَنَاوَلُ مَظَاهِرَ الْحَيَاةِ جَمِيعًا</text>
+  <line x1="210" y1="122" x2="750" y2="122" stroke="url(#gold1)" stroke-width="2" opacity="0.65"/>
+
+  <!-- Central Core -->
+  <rect x="330" y="142" width="300" height="106" rx="16" fill="#064E3B" stroke="#F5C451" stroke-width="2.2"/>
+  <text x="480" y="172" text-anchor="middle" fill="#FEF08A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">TERAS UTAMA</text>
+  <text x="480" y="198" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">Akidah Benar &amp; Ibadah Sahih</text>
+  <text x="480" y="226" text-anchor="middle" fill="#F5C451" font-family="Amiri, serif" font-size="16" font-weight="700">عَقِيدَةٌ صَادِقَةٌ وَعِبَادَةٌ صَحِيحَةٌ</text>
+
+  <!-- Row 1 of Pairs -->
+  <rect x="36" y="272" width="284" height="134" rx="14" fill="#062D21" stroke="rgba(62,207,155,0.45)"/>
+  <text x="178" y="302" text-anchor="middle" fill="#F5C451" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">1. Politik &amp; Kenegaraan</text>
+  <text x="178" y="328" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Negara &amp; Tanah Air (Dawlah &amp; Waṭan)</text>
+  <text x="178" y="352" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Kerajaan &amp; Umat (Ḥukūmah &amp; Ummah)</text>
+  <text x="178" y="382" text-anchor="middle" fill="#A7F3D0" font-family="Amiri, serif" font-size="15">دَوْلَةٌ وَوَطَنٌ • حُكُومَةٌ وَأُمَّةٌ</text>
+
+  <rect x="338" y="272" width="284" height="134" rx="14" fill="#062D21" stroke="rgba(62,207,155,0.45)"/>
+  <text x="480" y="302" text-anchor="middle" fill="#F5C451" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">2. Akhlak, Rahmat &amp; Kekuatan</text>
+  <text x="480" y="328" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Akhlak &amp; Kekuatan (Khuluq &amp; Quwwah)</text>
+  <text x="480" y="352" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Rahmat &amp; Keadilan (Raḥmah &amp; ‘Adālah)</text>
+  <text x="480" y="382" text-anchor="middle" fill="#A7F3D0" font-family="Amiri, serif" font-size="15">خُلُقٌ وَقُوَّةٌ • رَحْمَةٌ وَعَدَالَةٌ</text>
+
+  <rect x="640" y="272" width="284" height="134" rx="14" fill="#062D21" stroke="rgba(62,207,155,0.45)"/>
+  <text x="782" y="302" text-anchor="middle" fill="#F5C451" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">3. Ilmu, Budaya &amp; Perundangan</text>
+  <text x="782" y="328" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Kebudayaan &amp; Undang-undang</text>
+  <text x="782" y="352" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Ilmu &amp; Kehakiman (‘Ilm &amp; Qaḍā’)</text>
+  <text x="782" y="382" text-anchor="middle" fill="#A7F3D0" font-family="Amiri, serif" font-size="15">ثَقَافَةٌ وَقَانُونٌ • عِلْمٌ وَقَضَاءٌ</text>
+
+  <!-- Row 2 -->
+  <rect x="86" y="426" width="380" height="136" rx="14" fill="#0B3B2C" stroke="rgba(245,196,81,0.55)"/>
+  <text x="276" y="458" text-anchor="middle" fill="#FEF08A" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800">4. Ekonomi, Kebendaan &amp; Usaha</text>
+  <text x="276" y="485" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Kebendaan &amp; Kekayaan (Māddah &amp; Tharwah)</text>
+  <text x="276" y="509" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Usaha Halal &amp; Kecukupan (Kasb &amp; Ghinā)</text>
+  <text x="276" y="540" text-anchor="middle" fill="#F5C451" font-family="Amiri, serif" font-size="15.5">مَادَّةٌ وَثَرْوَةٌ • كَسْبٌ وَغِنًى</text>
+
+  <rect x="494" y="426" width="380" height="136" rx="14" fill="#0B3B2C" stroke="rgba(245,196,81,0.55)"/>
+  <text x="684" y="458" text-anchor="middle" fill="#FEF08A" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800">5. Dakwah, Jihad &amp; Pertahanan</text>
+  <text x="684" y="485" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Jihad &amp; Dakwah Menyeluruh (Jihād &amp; Da‘wah)</text>
+  <text x="684" y="509" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Ketenteraan &amp; Fikrah Islam (Jaysy &amp; Fikrah)</text>
+  <text x="684" y="540" text-anchor="middle" fill="#F5C451" font-family="Amiri, serif" font-size="15.5">جِهَادٌ وَدَعْوَةٌ • جَيْشٌ وَفِكْرَةٌ</text>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "Syarah Usul 20 Dwibahasa | Dr. ‘Abd al-Karīm Zaydān & Ustādh Jum‘ah Amīn",
+  "short_name": "Usul 20",
+  "description": "Aplikasi Web PWA Dwibahasa (Arab & Bahasa Melayu Akademik JAKIM–DBP): Syarah al-Uṣūl al-‘Isyrīn oleh Dr. ‘Abd al-Karīm Zaydān dan Fahmu al-Islām fī Ẓilāl al-Uṣūl al-‘Isyrīn oleh Ustādh Jum‘ah Amīn.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#180D29",
+  "theme_color": "#6B21A8",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
