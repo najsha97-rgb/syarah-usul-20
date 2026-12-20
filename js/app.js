@@ -1693,7 +1693,9 @@
       }
 
       askState.answer = data?.answer || '';
-      askState.model = data?.model || '';
+      askState.model = data?.fallbackFrom
+        ? `${data.model} (sandaran sementara ${data.fallbackFrom})`
+        : (data?.model || '');
       askState.usedMode = data?.mode || askState.answerMode;
       if (!askState.answer) {
         askState.error = 'Tiada jawapan diterima daripada AI. Sila cuba lagi.';

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'usul20-dwibuku-v22-tasykil';
+const CACHE_NAME = 'usul20-dwibuku-v23-askfallback';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=u20_tasykil_v22',
-  './js/app.js?v=u20_tasykil_v22',
+  './css/style.css?v=u20_ask_v23',
+  './js/app.js?v=u20_ask_v23',
   './data/usul20_data.js?v=b1_sum2',
   './data/usul20_extras.js?v=u20_fasa2_ui',
   './data/usul20_quiz.js',

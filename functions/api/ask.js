@@ -8,6 +8,7 @@
 
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1/interactions';
 const DEFAULT_MODEL = 'gemini-4-hydrogen';
+const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 const MAX_QUESTION_LEN = 700;
 const MAX_PASSAGES = 7;
 const MAX_PASSAGE_TEXT_LEN = 2600;
@@ -201,44 +202,62 @@ export async function onRequestPost(context) {
         'Sila jawab dengan mengutamakan rujukan teks risalah jika berkaitan, diikuti bahagian Huraian Lanjutan & Aplikasi (Pengetahuan AI) yang jelas dan tersusun.'
       ].join('\n');
 
-  const model = sanitizeText(env?.GEMINI_MODEL, 80) || DEFAULT_MODEL;
+  const primaryModel = sanitizeText(env?.GEMINI_MODEL, 80) || DEFAULT_MODEL;
+  const fallbackModel = sanitizeText(env?.GEMINI_FALLBACK_MODEL, 80) || FALLBACK_MODEL;
+  const modelsToTry = primaryModel !== fallbackModel ? [primaryModel, fallbackModel] : [primaryModel];
+
+  let lastErrMsg = '';
+  let lastStatus = 502;
 
   try {
-    const resp = await fetch(GEMINI_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        model,
-        system_instruction: systemInstruction,
-        input: userPrompt,
-        store: false,
-        generation_config: {
-          temperature: mode === 'strict' ? 0.2 : 0.45,
-          max_output_tokens: mode === 'strict' ? 1100 : 1500
+    for (let i = 0; i < modelsToTry.length; i += 1) {
+      const activeModel = modelsToTry[i];
+      const resp = await fetch(GEMINI_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          model: activeModel,
+          system_instruction: systemInstruction,
+          input: userPrompt,
+          store: false,
+          generation_config: {
+            temperature: mode === 'strict' ? 0.2 : 0.45,
+            max_output_tokens: mode === 'strict' ? 1100 : 1500
+          }
+        })
+      });
+
+      const payload = await resp.json().catch(() => null);
+
+      if (!resp.ok) {
+        const apiMsg = payload?.error?.message || `Ralat Gemini API (status ${resp.status}).`;
+        lastErrMsg = apiMsg;
+        lastStatus = resp.status === 429 ? 429 : 502;
+        const isTransientCapacity =
+          resp.status === 503 ||
+          resp.status === 429 ||
+          /high demand|overloaded|unavailable|capacity|try again later/i.test(apiMsg);
+        if (isTransientCapacity && i + 1 < modelsToTry.length) {
+          continue;
         }
-      })
-    });
+        return jsonResponse({ error: apiMsg }, lastStatus);
+      }
 
-    const payload = await resp.json().catch(() => null);
+      const answer = extractAnswerText(payload);
+      if (!answer) {
+        lastErrMsg = 'Gemini tidak memulangkan teks jawapan. Sila cuba olah semula soalan anda.';
+        if (i + 1 < modelsToTry.length) continue;
+        return jsonResponse({ error: lastErrMsg }, 502);
+      }
 
-    if (!resp.ok) {
-      const apiMsg = payload?.error?.message || `Ralat Gemini API (status ${resp.status}).`;
-      const status = resp.status === 429 ? 429 : 502;
-      return jsonResponse({ error: apiMsg }, status);
+      const fallbackFrom = i > 0 ? primaryModel : '';
+      return jsonResponse({ answer, model: activeModel, fallbackFrom, mode, scope }, 200);
     }
 
-    const answer = extractAnswerText(payload);
-    if (!answer) {
-      return jsonResponse(
-        { error: 'Gemini tidak memulangkan teks jawapan. Sila cuba olah semula soalan anda.' },
-        502
-      );
-    }
-
-    return jsonResponse({ answer, model, mode, scope }, 200);
+    return jsonResponse({ error: lastErrMsg || 'Ralat tidak dijangka pada Gemini API.' }, lastStatus);
   } catch (_) {
     return jsonResponse(
       { error: 'Gagal menghubungi pelayan Gemini buat masa ini. Sila cuba sebentar lagi.' },
