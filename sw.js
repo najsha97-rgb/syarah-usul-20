@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usul20-dwibuku-v23-askfallback-softdark2-tb4';
+const CACHE_NAME = 'usul20-dwibuku-v23-askfallback-softdark2-tb5';
 const ASSETS = [
   './',
   './index.html',
