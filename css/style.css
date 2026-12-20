@@ -16,12 +16,12 @@
   --ar-font: 'Amiri', 'Traditional Arabic', serif;
 
   /* Dark Theme (Default): Soft Royal Plum ("Ungu Lembut") & Champagne Gold */
-  --bg-body: #0B0714;
-  --bg-surface: rgba(20, 14, 36, 0.94);
-  --bg-elevated: #1C1430;
-  --bg-card: rgba(24, 17, 41, 0.92);
+  --bg-body: #180F2B;
+  --bg-surface: rgba(33, 23, 59, 0.91);
+  --bg-elevated: #291D46;
+  --bg-card: rgba(37, 26, 63, 0.89);
   --bg-quote: rgba(216, 162, 71, 0.12);
-  --bg-header: rgba(16, 11, 29, 0.90);
+  --bg-header: rgba(29, 20, 52, 0.87);
 
   --hairline: rgba(232, 184, 93, 0.18);
   --border-subtle: rgba(167, 139, 250, 0.28);
@@ -143,10 +143,10 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(155deg, rgba(16, 11, 30, 0.84) 0%, rgba(20, 14, 36, 0.72) 54%, rgba(28, 19, 45, 0.64) 100%),
+    linear-gradient(155deg, rgba(28, 19, 53, 0.78) 0%, rgba(33, 23, 59, 0.66) 54%, rgba(42, 28, 67, 0.58) 100%),
     url('../images/hero-dark.jpg');
   background-image:
-    linear-gradient(155deg, rgba(16, 11, 30, 0.84) 0%, rgba(20, 14, 36, 0.72) 54%, rgba(28, 19, 45, 0.64) 100%),
+    linear-gradient(155deg, rgba(28, 19, 53, 0.78) 0%, rgba(33, 23, 59, 0.66) 54%, rgba(42, 28, 67, 0.58) 100%),
     image-set(
       url('../images/hero-dark.webp') type('image/webp') 1x,
       url('../images/hero-dark.jpg') type('image/jpeg') 1x
@@ -500,7 +500,7 @@ html[data-theme="sepia"] .risalah-tab:hover {
   top: 0;
   height: 100dvh;
   border-right: 1px solid var(--hairline);
-  background: rgba(16, 11, 29, 0.86);
+  background: rgba(29, 20, 52, 0.83);
   backdrop-filter: blur(12px);
   display: flex;
   flex-direction: column;
@@ -729,9 +729,9 @@ html[data-theme="sepia"] .app-sidebar {
   pointer-events: none;
   background: linear-gradient(
     96deg,
-    rgba(28, 14, 48, 0.90) 0%,
-    rgba(40, 19, 64, 0.78) 58%,
-    rgba(58, 22, 66, 0.58) 100%
+    rgba(42, 21, 72, 0.84) 0%,
+    rgba(55, 26, 88, 0.72) 58%,
+    rgba(79, 30, 90, 0.52) 100%
   );
 }
 
@@ -933,9 +933,9 @@ html[data-theme="sepia"] .toc-chapter-btn .toc-chap-num {
   pointer-events: none;
   background: linear-gradient(
     96deg,
-    rgba(16, 11, 29, 0.88) 0%,
-    rgba(28, 20, 48, 0.72) 55%,
-    rgba(36, 24, 58, 0.48) 100%
+    rgba(29, 20, 52, 0.82) 0%,
+    rgba(41, 29, 70, 0.66) 55%,
+    rgba(50, 33, 80, 0.42) 100%
   );
 }
 
@@ -1189,9 +1189,9 @@ html[data-theme="sepia"] .stat-pill {
   pointer-events: none;
   background: linear-gradient(
     100deg,
-    rgba(26, 13, 45, 0.90) 0%,
-    rgba(42, 18, 66, 0.72) 50%,
-    rgba(58, 22, 66, 0.84) 100%
+    rgba(40, 20, 70, 0.84) 0%,
+    rgba(58, 25, 91, 0.66) 50%,
+    rgba(79, 30, 90, 0.78) 100%
   );
 }
 
@@ -1281,7 +1281,7 @@ html[data-theme="sepia"] .subtopic-head-card .subtopic-title-ar {
 }
 
 .reader-card.kind-heading {
-  background: linear-gradient(135deg, rgba(107, 33, 168, 0.34), rgba(38, 21, 61, 0.88));
+  background: linear-gradient(135deg, rgba(107, 33, 168, 0.34), rgba(53, 29, 85, 0.82));
   border-color: var(--border-subtle);
   padding: 22px 26px;
 }
@@ -1804,9 +1804,9 @@ html[data-theme="sepia"] .sub-summary-list .sum-copy em {
   pointer-events: none;
   background: linear-gradient(
     98deg,
-    rgba(26, 13, 45, 0.92) 0%,
-    rgba(42, 18, 66, 0.80) 52%,
-    rgba(58, 22, 66, 0.48) 100%
+    rgba(40, 20, 70, 0.86) 0%,
+    rgba(58, 25, 91, 0.74) 52%,
+    rgba(79, 30, 90, 0.42) 100%
   );
 }
 
@@ -1940,7 +1940,7 @@ html[data-theme="sepia"] .section-banner::after {
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--hairline);
-  background: #021912;
+  background: #043627;
 }
 
 .svg-wrapper img {
@@ -2130,7 +2130,7 @@ dialog.modal-dialog:modal {
 }
 
 dialog.modal-dialog::backdrop {
-  background: rgba(4, 8, 7, 0.72);
+  background: rgba(15, 29, 25, 0.72);
   backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -2969,7 +2969,7 @@ html[data-theme="sepia"] .pwa-infaq-pill {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(16, 16, 16, 0.55);
     z-index: 90;
   }
   .main-content {

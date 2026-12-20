@@ -1,9 +1,9 @@
-const CACHE_NAME = 'usul20-dwibuku-v23-askfallback';
+const CACHE_NAME = 'usul20-dwibuku-v23-askfallback-softdark1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=u20_ask_v23',
+  './css/style.css?v=u20_ask_v23_sd1',
   './js/app.js?v=u20_ask_v23',
   './data/usul20_data.js?v=b1_sum2',
   './data/usul20_extras.js?v=u20_fasa2_ui',
