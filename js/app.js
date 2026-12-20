@@ -147,6 +147,7 @@
   let pendingUnlockGroup = null;
 
   const askState = {
+    bookScope: 'both',
     answerMode: 'hybrid',
     question: '',
     loading: false,
@@ -223,7 +224,7 @@
     if (qTabSpan) qTabSpan.textContent = `Kuiz (${QUIZ_LIST.length})`;
   }
 
-  function switchBook(bookId, chapIdx = 0, subIdx = 0, mode = 'layer1') {
+  function switchBook(bookId, chapIdx = 0, subIdx = 0, mode = 'layer1', opts = {}) {
     if (!BOOKS[bookId]) return;
     stopTTS();
     state.bookId = bookId;
@@ -236,11 +237,13 @@
     QUIZ_LIST = book.quizList;
     quizState = loadQuizStateForBook(bookId);
 
-    askState.answer = '';
-    askState.error = '';
-    askState.sources = [];
-    askState.usedMode = '';
-    askState.model = '';
+    if (!opts?.preserveAsk) {
+      askState.answer = '';
+      askState.error = '';
+      askState.sources = [];
+      askState.usedMode = '';
+      askState.model = '';
+    }
 
     state.glossaryCat = 'Semua';
     state.glossaryFilter = '';
@@ -1444,9 +1447,9 @@
   function extractSearchTokens(query) {
     const norm = normalizeSearchText(query);
     if (!norm) return [];
-    const tokens = norm.split(/\s+/).filter((t) => t.length >= 2 && !ASK_STOPWORDS.has(t));
+    const tokens = norm.split(/\s+/).filter((t) => (t.length >= 2 || /^\d+$/.test(t)) && !ASK_STOPWORDS.has(t));
     if (tokens.length > 0) return Array.from(new Set(tokens));
-    return Array.from(new Set(norm.split(/\s+/).filter((t) => t.length >= 2)));
+    return Array.from(new Set(norm.split(/\s+/).filter((t) => t.length >= 2 || /^\d+$/.test(t))));
   }
 
   function scoreTokensAgainstText(tokens, normPhrase, textNorm, weight, phraseWeight = 0) {
@@ -1464,134 +1467,150 @@
     return { score: s, hits };
   }
 
-  function retrieveRelevantPassages(query) {
+  function retrieveRelevantPassages(query, scope = askState.bookScope) {
     const tokens = extractSearchTokens(query);
     const normPhrase = normalizeSearchText(query);
     if (!tokens.length && normPhrase.length < 2) return [];
 
-    const candidates = [];
+    const targetBookIds = scope === 'both'
+      ? ['usul20', 'fahmul_islam']
+      : (BOOKS[scope] ? [scope] : [state.bookId]);
+
+    const perBookCandidates = [];
     const glossaryMatches = [];
-    const book = BOOKS[state.bookId];
-    const extras = book?.extras || {};
-    const subBoostMap = new Map();
 
-    const addSubBoost = (key, extraScore, extraText) => {
-      if (!key) return;
-      const prev = subBoostMap.get(key) || { score: 0, texts: [] };
-      prev.score += extraScore;
-      if (extraText) prev.texts.push(extraText);
-      subBoostMap.set(key, prev);
-    };
+    for (const bid of targetBookIds) {
+      const book = BOOKS[bid];
+      if (!book) continue;
+      const prefix = bid === 'fahmul_islam' ? 'FAHM' : 'U20';
+      const authorShort = bid === 'fahmul_islam' ? 'Jum‘ah Amīn' : 'Dr. Zaydān';
+      const extras = book.extras || {};
+      const subBoostMap = new Map();
+      const bookCandidates = [];
 
-    (extras.modules || []).forEach((m) => {
-      const mText = `${m.num || ''} ${m.title || ''} ${m.summary || ''} ${(m.objectives || []).join(' ')}`;
-      const mRes = scoreTokensAgainstText(tokens, normPhrase, normalizeSearchText(mText), 4, 8);
-      if (mRes.score > 0 && Number.isInteger(m.chapIdx) && Number.isInteger(m.subIdx)) {
-        addSubBoost(`idx:${m.chapIdx}:${m.subIdx}`, mRes.score, `${m.num}: ${m.title} — ${m.summary || ''}`);
-      }
-    });
+      const addSubBoost = (key, extraScore, extraText) => {
+        if (!key) return;
+        const prev = subBoostMap.get(key) || { score: 0, texts: [] };
+        prev.score += extraScore;
+        if (extraText) prev.texts.push(extraText);
+        subBoostMap.set(key, prev);
+      };
 
-    (extras.glossary || []).forEach((g) => {
-      const gText = `${g.term || ''} ${g.arab || ''} ${g.cat || ''} ${g.def || ''}`;
-      const gRes = scoreTokensAgainstText(tokens, normPhrase, normalizeSearchText(gText), 5, 12);
-      if (gRes.score > 0) {
-        glossaryMatches.push({
-          bookId: state.bookId,
-          score: gRes.score + gRes.hits * 2,
-          term: g.term,
-          arab: g.arab || '',
-          def: g.def || ''
-        });
-      }
-    });
-
-    (book?.data?.chapters || []).forEach((ch, ci) => {
-      const chTitleNorm = normalizeSearchText(`${ch.number || ''} ${ch.title || ''} ${ch.title_ar || ''}`);
-      (ch.subtopics || []).forEach((sub, si) => {
-        const subTitleNorm = normalizeSearchText(`${sub.title || ''} ${sub.title_ar || ''}`);
-        const summaryNorm = normalizeSearchText((sub.summary_points || []).join(' '));
-        const footnoteNorm = normalizeSearchText((sub.footnotes || []).map((f) => `${f.ms || ''} ${f.ar || ''}`).join(' '));
-        const msTexts = (sub.malay_items || []).map((it) => it?.text || '').filter(Boolean);
-        const arTexts = (sub.arabic_items || []).map((it) => it?.text || '').filter(Boolean);
-        const bodyNorm = normalizeSearchText(`${msTexts.join(' ')} ${arTexts.join(' ')}`);
-
-        let score = 0;
-        let matchedTokens = 0;
-
-        if (normPhrase.length >= 4) {
-          if (subTitleNorm.includes(normPhrase)) score += 16;
-          if (summaryNorm.includes(normPhrase)) score += 10;
-          if (bodyNorm.includes(normPhrase)) score += 10;
+      (extras.modules || []).forEach((m) => {
+        const mText = `${m.num || ''} ${m.title || ''} ${m.summary || ''} ${(m.objectives || []).join(' ')}`;
+        const mRes = scoreTokensAgainstText(tokens, normPhrase, normalizeSearchText(mText), 4, 8);
+        if (mRes.score > 0 && Number.isInteger(m.chapIdx) && Number.isInteger(m.subIdx)) {
+          addSubBoost(`idx:${m.chapIdx}:${m.subIdx}`, mRes.score, `${m.num}: ${m.title} — ${m.summary || ''}`);
         }
+      });
 
-        for (const tok of tokens) {
-          let hitThisTok = false;
-          if (subTitleNorm.includes(tok)) { score += 8; hitThisTok = true; }
-          if (chTitleNorm.includes(tok)) { score += 4; hitThisTok = true; }
-          if (summaryNorm.includes(tok)) { score += 5; hitThisTok = true; }
-          if (footnoteNorm.includes(tok)) { score += 3; hitThisTok = true; }
-          if (bodyNorm.includes(tok)) {
-            const occurrences = Math.min(4, bodyNorm.split(tok).length - 1);
-            score += 2 + occurrences;
-            hitThisTok = true;
+      (extras.glossary || []).forEach((g) => {
+        const gText = `${g.term || ''} ${g.arab || ''} ${g.cat || ''} ${g.def || ''}`;
+        const gRes = scoreTokensAgainstText(tokens, normPhrase, normalizeSearchText(gText), 5, 12);
+        if (gRes.score > 0) {
+          glossaryMatches.push({
+            bookId: bid,
+            prefix,
+            authorShort,
+            score: gRes.score + gRes.hits * 2,
+            term: g.term,
+            arab: g.arab || '',
+            def: g.def || ''
+          });
+        }
+      });
+
+      (book.data?.chapters || []).forEach((ch, ci) => {
+        const chTitleNorm = normalizeSearchText(`${ch.number || ''} ${ch.title || ''} ${ch.title_ar || ''}`);
+        (ch.subtopics || []).forEach((sub, si) => {
+          const subTitleNorm = normalizeSearchText(`${sub.title || ''} ${sub.title_ar || ''}`);
+          const summaryNorm = normalizeSearchText((sub.summary_points || []).join(' '));
+          const footnoteNorm = normalizeSearchText((sub.footnotes || []).map((f) => `${f.ms || ''} ${f.ar || ''}`).join(' '));
+          const msTexts = (sub.malay_items || []).map((it) => it?.text || '').filter(Boolean);
+          const arTexts = (sub.arabic_items || []).map((it) => it?.text || '').filter(Boolean);
+          const bodyNorm = normalizeSearchText(`${msTexts.join(' ')} ${arTexts.join(' ')}`);
+
+          let score = 0;
+          let matchedTokens = 0;
+
+          if (normPhrase.length >= 4) {
+            if (subTitleNorm.includes(normPhrase)) score += 16;
+            if (summaryNorm.includes(normPhrase)) score += 10;
+            if (bodyNorm.includes(normPhrase)) score += 10;
           }
-          if (hitThisTok) matchedTokens += 1;
-        }
 
-        const boostByIdx = subBoostMap.get(`idx:${ci}:${si}`);
-        score += boostByIdx?.score || 0;
-        if (score <= 0) return;
-        score += matchedTokens * 3;
+          for (const tok of tokens) {
+            let hitThisTok = false;
+            if (subTitleNorm.includes(tok)) { score += 8; hitThisTok = true; }
+            if (chTitleNorm.includes(tok)) { score += 4; hitThisTok = true; }
+            if (summaryNorm.includes(tok)) { score += 5; hitThisTok = true; }
+            if (footnoteNorm.includes(tok)) { score += 3; hitThisTok = true; }
+            if (bodyNorm.includes(tok)) {
+              const occurrences = Math.min(4, bodyNorm.split(tok).length - 1);
+              score += 2 + occurrences;
+              hitThisTok = true;
+            }
+            if (hitThisTok) matchedTokens += 1;
+          }
 
-        const scoredParas = msTexts.map((txt, idx) => {
-          const pNorm = normalizeSearchText(`${txt} ${arTexts[idx] || ''}`);
-          let pScore = 0;
-          for (const tok of tokens) if (pNorm.includes(tok)) pScore += 1;
-          return { idx, txt, pScore };
-        });
+          const boostByIdx = subBoostMap.get(`idx:${ci}:${si}`);
+          score += boostByIdx?.score || 0;
+          if (score <= 0) return;
+          score += matchedTokens * 3;
 
-        const topParas = scoredParas
-          .filter((p) => p.pScore > 0)
-          .sort((a, b) => b.pScore - a.pScore || a.idx - b.idx)
-          .slice(0, 6)
-          .sort((a, b) => a.idx - b.idx)
-          .map((p) => p.txt);
+          const scoredParas = msTexts.map((txt, idx) => {
+            const pNorm = normalizeSearchText(`${txt} ${arTexts[idx] || ''}`);
+            let pScore = 0;
+            for (const tok of tokens) if (pNorm.includes(tok)) pScore += 1;
+            return { idx, txt, pScore };
+          });
 
-        const summaryBlock = (sub.summary_points || []).length ? `Inti Pati: ${(sub.summary_points || []).join(' ')}` : '';
-        const fullExcerpt = [summaryBlock, ...(topParas.length ? topParas : msTexts.slice(0, 4)), ...(boostByIdx?.texts || [])]
-          .filter(Boolean).join('\n').slice(0, 2300);
-        const snippetSource = topParas[0] || msTexts[0] || sub.summary_points?.[0] || '';
+          const topParas = scoredParas
+            .filter((p) => p.pScore > 0)
+            .sort((a, b) => b.pScore - a.pScore || a.idx - b.idx)
+            .slice(0, 6)
+            .sort((a, b) => a.idx - b.idx)
+            .map((p) => p.txt);
 
-        candidates.push({
-          bookId: state.bookId,
-          targetMode: 'layer1',
-          ci,
-          si,
-          score,
-          ref: `U20 • ${ch.number} • ${sub.title}`,
-          tag: `[U20] ${ch.number} • ${sub.title}`,
-          snippet: snippetSource.slice(0, 175) + (snippetSource.length > 175 ? '...' : ''),
-          text: fullExcerpt
+          const summaryBlock = (sub.summary_points || []).length ? `Inti Pati: ${(sub.summary_points || []).join(' ')}` : '';
+          const fullExcerpt = [summaryBlock, ...(topParas.length ? topParas : msTexts.slice(0, 4)), ...(boostByIdx?.texts || [])]
+            .filter(Boolean).join('\n').slice(0, 2300);
+          const snippetSource = topParas[0] || msTexts[0] || sub.summary_points?.[0] || '';
+
+          bookCandidates.push({
+            bookId: bid,
+            targetMode: 'layer1',
+            ci,
+            si,
+            score,
+            ref: `${prefix} • ${ch.number} • ${sub.title}`,
+            tag: `[${prefix} · ${authorShort}] ${ch.number} • ${sub.title}`,
+            snippet: snippetSource.slice(0, 175) + (snippetSource.length > 175 ? '...' : ''),
+            text: fullExcerpt
+          });
         });
       });
-    });
 
-    candidates.sort((a, b) => b.score - a.score);
-    const results = candidates.slice(0, 4);
+      bookCandidates.sort((a, b) => b.score - a.score);
+      perBookCandidates.push(bookCandidates.slice(0, targetBookIds.length > 1 ? 3 : 5));
+    }
+
+    const results = perBookCandidates.flat().sort((a, b) => b.score - a.score).slice(0, 6);
 
     if (glossaryMatches.length) {
       glossaryMatches.sort((a, b) => b.score - a.score);
       const topGloss = glossaryMatches.slice(0, 4);
+      const gLead = topGloss[0];
       results.push({
-        bookId: state.bookId,
+        bookId: gLead.bookId,
         targetMode: 'glossary',
         ci: 0,
         si: 0,
-        score: topGloss[0].score,
-        ref: 'U20 • Glosari Istilah',
-        tag: `[U20] Glosari Istilah (${topGloss.map((g) => g.term).join(', ')})`,
-        snippet: `${topGloss[0].term} (${topGloss[0].arab}): ${topGloss[0].def}`.slice(0, 175),
-        text: topGloss.map((g) => `[U20] ${g.term} (${g.arab}): ${g.def}`).join('\n')
+        score: gLead.score,
+        ref: `${gLead.prefix} • Glosari Istilah`,
+        tag: `[${gLead.prefix} · ${gLead.authorShort}] Glosari (${topGloss.map((g) => g.term).join(', ')})`,
+        snippet: `${gLead.term} (${gLead.arab}): ${gLead.def}`.slice(0, 175),
+        text: topGloss.map((g) => `[${g.prefix}] ${g.term} (${g.arab}): ${g.def}`).join('\n')
       });
     }
 
@@ -1602,7 +1621,8 @@
     const safe = esc(rawText);
     const withFormatting = safe
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\[(U20\s*[•·][^\]\n]+)\]/g, '<span class="ask-cite-tag">[$1]</span>');
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+      .replace(/\[((?:U20|FAHM)\s*[•·][^\]\n]+)\]/g, '<span class="ask-cite-tag">[$1]</span>');
     return withFormatting.split(/\n{2,}/).map((para) => `<p>${para.replace(/\n/g, '<br>')}</p>`).join('');
   }
 
@@ -1620,7 +1640,8 @@
       return;
     }
 
-    const passages = retrieveRelevantPassages(q);
+    const scope = ['both', 'usul20', 'fahmul_islam'].includes(askState.bookScope) ? askState.bookScope : 'both';
+    const passages = retrieveRelevantPassages(q, scope);
     askState.sources = passages;
     askState.answer = '';
     askState.usedMode = '';
@@ -1628,7 +1649,7 @@
     askState.model = '';
 
     if (askState.answerMode === 'strict' && !passages.length) {
-      askState.error = 'Tiada petikan kata kunci yang sepadan ditemui dalam data Syarah Usul 20 bagi mod Teks Buku Sahaja.';
+      askState.error = 'Tiada petikan kata kunci yang sepadan ditemui dalam data risalah bagi mod Teks Buku Sahaja.';
       renderMain();
       return;
     }
@@ -1642,6 +1663,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: askState.answerMode,
+          scope,
           question: q,
           passages: passages.map((p) => ({ ref: p.ref, text: p.text }))
         })
@@ -1672,12 +1694,21 @@
   }
 
   function renderAskView() {
-    const book = BOOKS[state.bookId];
-    const samplePrompts = book?.samplePrompts || [
-      'Apakah makna kesyumulan Islam dalam Usul Pertama?',
+    const scope = ['both', 'usul20', 'fahmul_islam'].includes(askState.bookScope) ? askState.bookScope : 'both';
+    const activeBookObj = BOOKS[scope] || BOOKS[state.bookId];
+    const dualSamplePrompts = [
+      'Apakah makna kesyumulan Islam dalam Usul Pertama menurut Dr. Zaydān dan Syeikh Jum‘ah Amīn?',
       'Apakah perbezaan antara bidaah hakiki dengan bidaah idafiyah menurut Usul 11 dan 12?',
       'Mengapakah amalan hati lebih utama daripada amalan anggota dalam Usul 17?',
+      'Bagaimanakah Usul 19 menyelaraskan antara nas syarak dengan fakta sains moden?',
       'Bilakah seseorang Muslim tidak boleh dikafirkan menurut Usul ke-20?'
+    ];
+    const samplePrompts = scope === 'both' ? dualSamplePrompts : (activeBookObj?.samplePrompts || dualSamplePrompts);
+
+    const scopeOptions = [
+      { id: 'both', label: 'Kedua-dua Naskhah (Zaydān & Jum‘ah Amīn)' },
+      { id: 'usul20', label: 'Buku 1: Dr. ‘Abd al-Karīm Zaydān' },
+      { id: 'fahmul_islam', label: 'Buku 2: Syeikh Jum‘ah Amīn' }
     ];
 
     const modeOptions = [
@@ -1685,16 +1716,20 @@
       { id: 'strict', label: 'Teks Buku Sahaja (Ketat)' }
     ];
 
-    const modeDesc = askState.answerMode === 'hybrid'
-      ? (book?.askHybridDesc || 'Mengutamakan petikan buku, diikuti huraian lanjutan oleh AI secara berlabel.')
-      : (book?.askStrictDesc || 'Menjawab 100% hanya berdasarkan petikan yang ditemui dalam data buku tanpa tambahan luar.');
+    const modeDesc = scope === 'both'
+      ? (askState.answerMode === 'hybrid'
+        ? 'Menggabungkan petikan Syarah Usul 20 [U20] (Dr. Zaydān) dan Fahmu al-Islām [FAHM] (Syeikh Jum‘ah Amīn), diikuti huraian lanjutan AI secara berlabel.'
+        : 'Menjawab 100% hanya berdasarkan petikan yang ditemui daripada kedua-dua naskhah [U20] & [FAHM] tanpa tambahan luar.')
+      : (askState.answerMode === 'hybrid'
+        ? (activeBookObj?.askHybridDesc || 'Mengutamakan petikan buku, diikuti huraian lanjutan oleh AI secara berlabel.')
+        : (activeBookObj?.askStrictDesc || 'Menjawab 100% hanya berdasarkan petikan yang ditemui dalam data buku tanpa tambahan luar.'));
 
     const offlineNotice = !navigator.onLine
       ? `<div class="ask-status-banner info">Anda sedang berada di luar talian (offline). Sambungkan internet untuk menggunakan Tanya Buku (AI).</div>`
       : '';
 
     const errorHtml = askState.error ? `<div class="ask-status-banner error">${esc(askState.error)}</div>` : '';
-    const loadingHtml = askState.loading ? `<div class="ask-status-banner info">Sedang menapis petikan Syarah Usul 20 &amp; menyusun jawapan...</div>` : '';
+    const loadingHtml = askState.loading ? `<div class="ask-status-banner info">Sedang menapis petikan dwibuku Syarah Usul 20 &amp; menyusun jawapan...</div>` : '';
 
     const answerTitle = (askState.usedMode || askState.answerMode) === 'strict'
       ? 'Jawapan Ketat Berasaskan Teks Risalah'
@@ -1715,7 +1750,7 @@
           <h3 class="ask-sources-heading">Petikan Risalah yang Dirujuk (${askState.sources.length} padanan teratas — klik untuk buka sumber):</h3>
           <div class="ask-sources-grid">
             ${askState.sources.map((s) => `
-              <div class="search-hit ask-source-hit" role="button" tabindex="0" data-hit-mode="${esc(s.targetMode || 'layer1')}" data-hit-c="${s.ci}" data-hit-s="${s.si}">
+              <div class="search-hit ask-source-hit" role="button" tabindex="0" data-hit-book="${esc(s.bookId || state.bookId)}" data-hit-mode="${esc(s.targetMode || 'layer1')}" data-hit-c="${s.ci}" data-hit-s="${s.si}">
                 <div style="font-size:0.78rem;font-weight:700;color:var(--gold);margin-bottom:4px;">${esc(s.tag)}</div>
                 <div style="font-size:0.84rem;color:var(--text-secondary);">${esc(s.snippet)}</div>
               </div>
@@ -1726,11 +1761,17 @@
 
     readerShell.innerHTML = `
       <div class="section-banner">
-        <h2>Tanya Buku (AI) — Syarah Usul 20</h2>
+        <h2>Tanya Buku (AI) — Syarah Usul 20 Dwibuku</h2>
         <p>${modeDesc}</p>
       </div>
       ${offlineNotice}
       <section class="ask-panel">
+        <div class="ask-scope-row" role="group" aria-label="Sumber Naskhah Rujukan">
+          <span class="ask-scope-label">Sumber buku:</span>
+          ${scopeOptions.map((opt) => `
+            <button class="ask-scope-pill ${scope === opt.id ? 'active' : ''}" data-ask-book-scope="${opt.id}" type="button" ${askState.loading ? 'disabled' : ''}>${esc(opt.label)}</button>
+          `).join('')}
+        </div>
         <div class="ask-scope-row" role="group" aria-label="Mod Jawapan AI">
           <span class="ask-scope-label">Mod jawapan:</span>
           ${modeOptions.map((opt) => `
@@ -1743,7 +1784,7 @@
           `).join('')}
         </div>
         <form id="askKitabForm">
-          <textarea id="askQuestionInput" class="ask-textarea" rows="3" maxlength="700" placeholder="Taip soalan anda tentang mana-mana daripada 20 Usul..." ${askState.loading ? 'disabled' : ''}>${esc(askState.question)}</textarea>
+          <textarea id="askQuestionInput" class="ask-textarea" rows="3" maxlength="700" placeholder="Taip soalan anda tentang mana-mana daripada 20 Usul (Dr. Zaydān / Syeikh Jum‘ah Amīn)..." ${askState.loading ? 'disabled' : ''}>${esc(askState.question)}</textarea>
           <div class="ask-form-actions">
             <div class="ask-btn-group">
               <button class="btn-primary-emerald" id="btnAskSubmit" type="submit" ${askState.loading ? 'disabled' : ''}>${askState.loading ? 'Menjana Jawapan...' : 'Tanya Buku'}</button>
@@ -1784,6 +1825,13 @@
       document.getElementById('askQuestionInput')?.focus();
     });
 
+    readerShell.querySelectorAll('[data-ask-book-scope]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        askState.bookScope = btn.dataset.askBookScope;
+        renderMain();
+      });
+    });
+
     readerShell.querySelectorAll('[data-ask-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         askState.answerMode = btn.dataset.askMode;
@@ -1801,11 +1849,18 @@
 
     readerShell.querySelectorAll('.ask-source-hit').forEach((el) => {
       const openSource = () => {
+        const hitBook = el.dataset.hitBook || state.bookId;
         const targetMode = el.dataset.hitMode || 'layer1';
         const ci = Number(el.dataset.hitC);
         const si = Number(el.dataset.hitS);
-        if (targetMode === 'glossary') setMode('glossary');
-        else jumpToSubtopic(ci, si, 'layer1');
+        const destMode = targetMode === 'glossary' ? 'glossary' : 'layer1';
+        if (hitBook !== state.bookId && BOOKS[hitBook]) {
+          switchBook(hitBook, ci, si, destMode, { preserveAsk: true });
+        } else if (destMode === 'glossary') {
+          setMode('glossary');
+        } else {
+          jumpToSubtopic(ci, si, 'layer1');
+        }
       };
       el.addEventListener('click', openSource);
       el.addEventListener('keydown', (e) => {
