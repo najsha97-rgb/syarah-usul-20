@@ -1,14 +1,14 @@
-const CACHE_NAME = 'usul20-dwibuku-v21-askai';
+const CACHE_NAME = 'usul20-dwibuku-v22-tasykil';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=b1b2_ask_v21',
-  './js/app.js?v=b1b2_ask_v21',
+  './css/style.css?v=u20_tasykil_v22',
+  './js/app.js?v=u20_tasykil_v22',
   './data/usul20_data.js?v=b1_sum2',
   './data/usul20_extras.js?v=u20_fasa2_ui',
   './data/usul20_quiz.js',
-  './data/fahm_data.js?v=u20_fasa2_sum4',
+  './data/fahm_data.js?v=u20_tasykil_v22',
   './data/fahm_extras.js?v=u20_fasa2_toc66',
   './data/fahm_quiz.js?v=u20_fasa2_toc66',
   './icons/favicon.png',

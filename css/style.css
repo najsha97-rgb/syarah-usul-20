@@ -2531,6 +2531,13 @@ dialog.modal-dialog::backdrop {
   color: var(--gold);
 }
 
+.btn-header-tasykil {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .btn-peradaban-pill {
   border-color: var(--border-emerald);
   background: var(--emerald-dim);

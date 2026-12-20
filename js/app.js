@@ -276,6 +276,23 @@
       sepiaBtn.setAttribute('aria-pressed', isSepia ? 'true' : 'false');
       sepiaBtn.title = isSepia ? 'Kembali ke Mod Terang' : 'Mod Sepia (Kertas Manuskrip Klasik)';
     }
+    const headerTasykilBtn = document.getElementById('btnHeaderTasykil');
+    if (headerTasykilBtn) {
+      headerTasykilBtn.classList.toggle('active', state.showTasykil);
+      headerTasykilBtn.setAttribute('aria-pressed', state.showTasykil ? 'true' : 'false');
+      headerTasykilBtn.title = state.showTasykil
+        ? 'Tasykil Teks Arab: HIDUP (klik untuk padam)'
+        : 'Tasykil Teks Arab: PADAM (klik untuk hidupkan)';
+      const span = headerTasykilBtn.querySelector('span');
+      if (span) span.textContent = state.showTasykil ? 'تَشْكِيل' : 'تشكيل';
+    }
+  }
+
+  function toggleTasykilState() {
+    state.showTasykil = !state.showTasykil;
+    localStorage.setItem(STORAGE_KEYS.tasykil, state.showTasykil ? 'on' : 'off');
+    applyThemeAndFonts();
+    renderMain();
   }
 
   function updateReadingProgress() {
@@ -905,11 +922,7 @@
     document.getElementById('btnOpenAllModules')?.addEventListener('click', () => setMode('layer2'));
     document.getElementById('btnOpenAllModulesInline')?.addEventListener('click', () => setMode('layer2'));
 
-    document.getElementById('btnToggleTasykil')?.addEventListener('click', () => {
-      state.showTasykil = !state.showTasykil;
-      localStorage.setItem(STORAGE_KEYS.tasykil, state.showTasykil ? 'on' : 'off');
-      renderReaderView();
-    });
+    document.getElementById('btnToggleTasykil')?.addEventListener('click', toggleTasykilState);
 
     document.getElementById('btnToggleArFont')?.addEventListener('click', () => {
       state.arFont = state.arFont === 'amiri' ? 'almarai' : 'amiri';
@@ -2208,6 +2221,8 @@
       localStorage.setItem(STORAGE_KEYS.fontScale, String(state.fontScale));
       applyThemeAndFonts();
     });
+
+    document.getElementById('btnHeaderTasykil')?.addEventListener('click', toggleTasykilState);
 
     searchInput?.addEventListener('input', () => {
       state.sidebarFilter = searchInput.value;
