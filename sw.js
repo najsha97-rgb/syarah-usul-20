@@ -1,9 +1,9 @@
-const CACHE_NAME = 'usul20-dwibuku-v19-sum-toggle';
+const CACHE_NAME = 'usul20-dwibuku-v20-clipfix';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=b1b2_sum_toggle',
+  './css/style.css?v=b1b2_clipfix',
   './js/app.js?v=b1b2_sum_toggle',
   './data/usul20_data.js?v=b1_sum2',
   './data/usul20_extras.js?v=u20_fasa2_ui',

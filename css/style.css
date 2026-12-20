@@ -910,7 +910,7 @@ html[data-theme="sepia"] .toc-chapter-btn .toc-chap-num {
 
 .hero-cover-bg {
   position: absolute;
-  inset: -4%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   background-image: url('../images/hero-dark.jpg');
@@ -2888,6 +2888,12 @@ html[data-theme="sepia"] .pwa-infaq-pill {
 /* ================= RESPONSIVE BREAKPOINTS ================= */
 @media (max-width: 1180px) {
   .hide-lg { display: none; }
+  .header-mode-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding: 4px 14px;
+    gap: 2px 4px;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -2898,9 +2904,14 @@ html[data-theme="sepia"] .pwa-infaq-pill {
 
 @media (max-width: 860px) {
   .header-mode-tabs {
-    scroll-padding-inline: 16px;
-    -webkit-mask-image: linear-gradient(to right, black 0, black calc(100% - 28px), transparent 100%);
-    mask-image: linear-gradient(to right, black 0, black calc(100% - 28px), transparent 100%);
+    flex-wrap: wrap;
+    overflow-x: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .mode-tab {
+    padding: 7px 10px;
+    font-size: 0.78rem;
   }
   .header-main-row { padding: 10px 14px; gap: 8px; }
   .hide-lg { display: none; }
