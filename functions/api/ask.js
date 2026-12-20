@@ -7,7 +7,7 @@
  */
 
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1/interactions';
-const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const DEFAULT_MODEL = 'gemini-4-hydrogen';
 const MAX_QUESTION_LEN = 700;
 const MAX_PASSAGES = 7;
 const MAX_PASSAGE_TEXT_LEN = 2600;
