@@ -1,10 +1,10 @@
-const CACHE_NAME = 'usul20-dwibuku-v27-calm1';
+const CACHE_NAME = 'usul20-dwibuku-v28-fokus1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=u20_v27_calm1',
-  './js/app.js?v=u20_ask_v23',
+  './css/style.css?v=u20_v28_fokus1',
+  './js/app.js?v=u20_v28_fokus1',
   './data/usul20_data.js?v=b1_sum2',
   './data/usul20_extras.js?v=u20_fasa2_ui',
   './data/usul20_quiz.js',
