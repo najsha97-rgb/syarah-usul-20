@@ -1,10 +1,11 @@
-const CACHE_NAME = 'usul20-dwibuku-v29-infaqcontrast';
+const CACHE_NAME = 'usul20-dwibuku-v30-musicbox';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/style.css?v=u20_v28_fokus1',
   './js/app.js?v=u20_v28_fokus1',
+  './js/music-box.js?v=1',
   './data/usul20_data.js?v=b1_sum2',
   './data/usul20_extras.js?v=u20_fasa2_ui',
   './data/usul20_quiz.js',

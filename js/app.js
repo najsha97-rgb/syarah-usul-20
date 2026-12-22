@@ -386,6 +386,7 @@
   }
 
   function speakArabicText(text, cardIdx = -1, onEnd = null) {
+    try { window.dispatchEvent(new CustomEvent('pwa:pause-music')); } catch (_) {}
     if (!('speechSynthesis' in window)) {
       alert('Pelayar anda tidak menyokong bacaan suara Arab.');
       return;
