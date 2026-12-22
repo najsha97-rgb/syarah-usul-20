@@ -49,26 +49,46 @@
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style id="pwa-infaq-modal-style">
+    .pwa-infaq-wrap {
+      --infaq-bg: rgba(255, 252, 245, 0.92);
+      --infaq-border: rgba(148, 106, 24, 0.34);
+      --infaq-cta: #7c4a03;
+      --infaq-pill-bg: rgba(5, 150, 105, 0.12);
+      --infaq-pill-border: rgba(5, 150, 105, 0.32);
+      --infaq-pill-color: #065f46;
+    }
+    [data-theme="dark"] .pwa-infaq-wrap,
+    body.dark .pwa-infaq-wrap,
+    body.dark-theme .pwa-infaq-wrap {
+      --infaq-bg: rgba(14, 24, 42, 0.86);
+      --infaq-border: rgba(240, 201, 101, 0.46);
+      --infaq-cta: #fde68a;
+      --infaq-pill-bg: rgba(16, 185, 129, 0.20);
+      --infaq-pill-border: rgba(110, 231, 183, 0.48);
+      --infaq-pill-color: #a7f3d0;
+    }
     .pwa-infaq-trigger-pill {
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      padding: 8px 16px;
+      padding: 9px 17px;
       border-radius: 999px;
-      border: 1px solid var(--infaq-border, rgba(148, 106, 24, 0.34));
-      background: var(--infaq-bg, rgba(4, 108, 78, 0.05));
-      color: var(--infaq-cta, #8d6110);
-      font-size: 0.86rem;
-      font-weight: 600;
+      border: 1px solid var(--infaq-border);
+      background: var(--infaq-bg);
+      color: var(--infaq-cta);
+      font-size: 0.87rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
       cursor: pointer;
       transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
     .pwa-infaq-trigger-pill:hover {
       transform: translateY(-1px);
-      background: var(--infaq-pill-bg, rgba(4, 108, 78, 0.12));
-      border-color: var(--infaq-cta, #8d6110);
+      border-color: var(--infaq-cta);
     }
     .pwa-infaq-seed-badge,
     .pwa-infaq-buddy-qr {
@@ -87,17 +107,17 @@
     [data-theme="dark"] .pwa-infaq-seed-badge,
     body.dark .pwa-infaq-seed-badge,
     body.dark-theme .pwa-infaq-seed-badge {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
+      background: rgba(16, 185, 129, 0.24);
+      color: #6ee7b7;
     }
     .pwa-infaq-buddy-qr {
       gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: var(--infaq-pill-bg, rgba(4, 108, 78, 0.10));
-      border: 1px solid var(--infaq-pill-border, rgba(4, 108, 78, 0.28));
-      color: var(--infaq-pill-color, #065f46);
-      font-size: 0.76rem;
+      background: var(--infaq-pill-bg);
+      border: 1px solid var(--infaq-pill-border);
+      color: var(--infaq-pill-color);
+      font-size: 0.77rem;
       font-weight: 700;
     }
     .pwa-infaq-modal-backdrop {

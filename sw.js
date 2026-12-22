@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usul20-dwibuku-v28-fokus1-infaqmodal';
+const CACHE_NAME = 'usul20-dwibuku-v29-infaqcontrast';
 const ASSETS = [
   './',
   './index.html',
