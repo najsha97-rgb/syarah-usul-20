@@ -1,6 +1,7 @@
-const CACHE_NAME = 'usul20-dwibuku-v31-fix-starturl';
+const CACHE_NAME = 'usul20-dwibuku-v31-fix-starturl-fulllock1';
 const ASSETS = [
   './',
+  './kitab-lock.js',
   './manifest.json?v=2',
   './css/style.css?v=u20_v28_fokus1',
   './js/app.js?v=u20_v28_fokus1',
